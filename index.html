@@ -4,17 +4,14 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Portfolio | Bbenviz</title>
-
   <style>
     @font-face { font-family:'Inter'; src:url('assets/inter/Inter-Light.ttf') format('truetype'); font-weight:300; font-style:normal; font-display:swap; }
     @font-face { font-family:'Inter'; src:url('assets/inter/Inter-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
     @font-face { font-family:'Inter'; src:url('assets/inter/Inter-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
     @font-face { font-family:'Inter'; src:url('assets/inter/Inter-SemiBold.ttf') format('truetype'); font-weight:600; font-style:normal; font-display:swap; }
     @font-face { font-family:'Inter'; src:url('assets/inter/Inter-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; font-display:swap; }
-
     /* ── RESET ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
       --bg: #1c1c1c; --bg2: #121415; --bg3: #23272a;
       --border: #1f2428; --border-lt: #2a2f35;
@@ -22,15 +19,12 @@
       --accent: #3B82F6; --accent-dk: #2563EB;
       --trans: all 0.3s ease;
     }
-
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; font-size: 15px; line-height: 1.7; overflow-x: hidden; }
-
     /* ── CURSOR ── */
     .cursor-dot { position: fixed; z-index: 9999; pointer-events: none; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); transform: translate(-50%,-50%); }
     .cursor-ring { position: fixed; z-index: 9998; pointer-events: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(59,130,246,.4); transform: translate(-50%,-50%); transition: width .2s, height .2s; }
     .cursor-ring.active { width: 50px; height: 50px; border-color: var(--accent); background: rgba(59,130,246, 0.05); }
-
     /* ── NAV (Transparente no Topo) ── */
     header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -44,11 +38,9 @@
     nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
     nav a:hover, nav a.active { color: #fff; }
     nav a:hover::after, nav a.active::after { width: 100%; }
-
     .nav-social { display: flex; gap: .9rem; align-items: center; }
     .nav-social a { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-lt); color: var(--text-muted); transition: var(--trans); text-decoration: none; }
     .nav-social a:hover { border-color: var(--accent); color: var(--accent); }
-
     /* ── GALLERY (Irregular) ── */
     #gallery { padding-top: 80px; width: 100%; }
     .masonry { column-count: 5; column-gap: 4px; padding: 4px; width: 100%; }
@@ -65,17 +57,14 @@
     .slot-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; padding: 1rem 1.2rem; opacity: 0; transition: opacity .3s; }
     .masonry-item:hover .slot-overlay { opacity: 1; }
     .slot-overlay-title { font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
-
     /* ── REVEAL ── */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
-
     /* ── SECTIONS ── */
     .section { padding: 110px 6rem; border-top: 1px solid var(--border); }
     @media(max-width:900px){ .section{ padding:80px 1.5rem; } }
     .section-eyebrow { font-size: .68rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: .8rem; }
     .section-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; line-height: 1.15; margin-bottom: 1.5rem; }
-
     /* ── ABOUT GRID ── */
     .about-grid { display: grid; grid-template-columns: 420px 1fr; gap: 6rem; align-items: start; }
     @media(max-width:1100px){ .about-grid{ grid-template-columns:1fr; gap:3rem; } }
@@ -84,7 +73,6 @@
     .about-text p { font-size: .95rem; font-weight: 300; color: var(--text-body); margin-bottom: 1.2rem; max-width: 520px; }
     .about-link { display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 500; color: var(--accent); text-decoration: none; margin-top: .5rem; transition: gap .3s; }
     .about-link:hover { gap: .9rem; }
-
     /* ── SERVICES (Texto Completo) ── */
     .services-header { text-align: center; margin-bottom: 5rem; }
     .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -94,14 +82,12 @@
     .service-num { font-size: .65rem; font-weight: 500; color: var(--accent); margin-bottom: 1.2rem; display: block; }
     .service-title { font-size: 1.05rem; font-weight: 600; margin-bottom: .9rem; }
     .service-desc { font-size: .88rem; font-weight: 300; color: var(--text-body); line-height: 1.8; }
-
     /* ── CONTACT (Ajuste das duas colunas e Botões Livres) ── */
     .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7rem; align-items: start; }
     @media(max-width:900px){ .contact-grid{ grid-template-columns:1fr; gap:3rem; } }
     
     .form-actions { display: flex; gap: 1rem; align-items: center; margin-top: 1.5rem; }
     @media(max-width:480px){ .form-actions { flex-direction: column; align-items: stretch; } }
-
     .btn-action {
       flex: 1; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
       border: none; border-radius: 2px; font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 600;
@@ -109,37 +95,30 @@
     }
     .btn-email { background: var(--accent); color: #fff; }
     .btn-email:hover { background: var(--accent-dk); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59,130,246,0.3); }
-
     /* Estilo do Botão WhatsApp (Agora como link direto) */
     .btn-whatsapp-solid { background: #25d366; color: #fff; }
     .btn-whatsapp-solid:hover { background: #20ba5a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.3); }
-
     .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.2rem; }
     .form-label { font-size: .65rem; text-transform: uppercase; color: var(--text-muted); }
     .form-input, .form-textarea { background: transparent; border: none; border-bottom: 1px solid var(--border-lt); padding: .65rem 0; color: #fff; outline: none; transition: border-color .3s; }
     .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
     .form-textarea { height: 100px; resize: none; }
-
     footer { padding: 4rem 6rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     @media(max-width:900px){ footer { padding: 2rem 1.5rem; flex-direction: column; gap: 2rem; } }
     .footer-social { display: flex; gap: .8rem; }
     .footer-social a { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); color: var(--text-muted); transition: var(--trans); text-decoration: none; }
     .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
-
     .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 90%; max-height: 90%; object-fit: contain; }
   </style>
 </head>
 <body>
-
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="cursor-ring" id="cursorRing"></div>
-
 <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
   <img id="lbImg" src="" alt=""/>
 </div>
-
 <header id="mainHeader">
   <div class="nav-logo">BRUNO<span> </span>BENVINDO</div>
   <nav id="mainNav">
@@ -160,9 +139,7 @@
     </a>
   </div>
 </header>
-
 <section id="gallery"><div class="masonry" id="masonryGrid"></div></section>
-
 <section id="about" class="section">
   <div class="about-grid">
     <div class="about-avatar-wrap reveal"><img src="assets/BRN_blur_001_blue.jpg" alt="Bruno"/></div>
@@ -172,12 +149,11 @@
       <p class="reveal">Architectural Visualization Specialist with over 15 years of experience creating high-quality 3D models and photorealistic imagery for architecture, residential real estate, and commercial projects. I work with architecture firms, architects, developers, and international partners to translate design concepts and technical documentation into accurate and compelling visual representations.</p>
       <p class="reveal">My professional experience includes 6 years working remotely with Zytro, an architectural visualization studio in London, and 2 years with Rebel Builders, an architecture and construction firm based in Boston. In addition, I have worked independently with international partners, providing 3D modeling and architectural visualization services for projects abroad.</p>
       <p class="reveal">My expertise covers residential and commercial interiors and exteriors, architectural 3D modeling, site and surrounding environment modeling, construction components, and photorealistic imagery for architectural presentations and real estate marketing.</p>
-      <p class="reveal">With a background in Interior Design, I bring strong spatial awareness and technical knowledge of materials, proportions, and construction detailing. My workflow is built around 3ds Max, SketchUp, Corona Renderer, and V-Ray, with post-production in Adobe Photoshop. I specialize in lighting, materials, composition, and visual consistency, always maintaining the original architectural design intent.</p>
+      <p class="reveal">With a background in Interior Design, I bring strong spatial awareness and technical knowledge of materials, proportions, and construction detailing. My workflow is built around 3ds Max, SketchUp, Corona Renderer, and V-Ray, with post-production in Adobe Photoshop as well as AI-Assisted Visualization Workflows. I specialize in lighting, materials, composition, and visual consistency, always maintaining the original architectural design intent.</p>
       <a href="#contact" class="about-link reveal">Contact</a>
     </div>
   </div>
 </section>
-
 <section id="services" class="section">
   <div class="services-header"><p class="section-eyebrow reveal">What I do</p><h2 class="section-title reveal">Services</h2></div>
   <div class="services-grid">
@@ -198,7 +174,6 @@
     </div>
   </div>
 </section>
-
 <section id="contact" class="section">
   <div class="contact-grid">
     <div class="contact-left reveal"><h2>Get in<br/>touch.</h2><p>Have a project in mind? I'd love to hear about it.</p></div>
@@ -220,7 +195,6 @@
     </form>
   </div>
 </section>
-
 <footer>
   <div class="footer-social">
     <a href="https://wa.me/5584981148818" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg></a>
@@ -229,7 +203,6 @@
   </div>
   <p style="font-size: .7rem; color: var(--text-muted);">© 2026 Bbenviz — Brazil</p>
 </footer>
-
 <script>
   const slots = [
     {cls:'r-16-9', t:'Living room', src:'assets/Ap_Itaim_01.webp'}, {cls:'r-4-5', t:'Living Room', src:'assets/Ap_Itaim_02.webp'},
@@ -246,12 +219,9 @@
     {cls:'r-16-9', t:'Modern Facade', src:'assets/Fachada_23.webp'}, {cls:'r-4-5', t:'Backyard', src:'assets/Backyard_24.webp'},
     {cls:'r-9-16', t:'Facade', src:'assets/Fachada_25.webp'}
   ];
-
   const grid = document.getElementById('masonryGrid');
   grid.innerHTML = slots.map(s => `<div class="masonry-item ${s.cls}" onclick="openLb('${s.src}')"><img src="${s.src}" alt="${s.t}"/><div class="slot-overlay"><span class="slot-overlay-title">${s.t}</span></div></div>`).join('');
-
   function openLb(src){ document.getElementById('lbImg').src = src; document.getElementById('lightbox').classList.add('open'); }
-
   document.addEventListener('DOMContentLoaded', () => {
     const revObs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
@@ -261,7 +231,6 @@
     document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
     (function loop(){ dot.style.left=mx+'px'; dot.style.top=my+'px'; rx+=(mx-rx)*.15; ry+=(my-ry)*.15; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
   });
-
   document.getElementById('form-contato').addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = document.getElementById('sendBtn');
